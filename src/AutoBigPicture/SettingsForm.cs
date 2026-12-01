@@ -6,6 +6,9 @@ namespace AutoBigPicture;
 
 internal sealed class SettingsForm : Form
 {
+    private const int FieldLabelWidth = 158;
+    private const int BrowseButtonWidth = 32;
+
     private readonly BindingList<DeviceRule> _rules;
     private readonly DataGridView _grid;
     private readonly NumericUpDown _cooldown;
@@ -224,7 +227,7 @@ internal sealed class SettingsForm : Form
         AddCheck(triggers, _closeOnRemoved);
         AddCheck(triggers, _launchOnStart);
 
-        var steam = CreateFieldPanel();
+        var steam = CreateFieldPanel(FieldLabelWidth - BrowseButtonWidth);
         AddField(steam, "Open Big Picture on", _monitor, 26);
         AddField(steam, "Steam executable", CreateSteamPathField(), 26);
         AddCheck(steam, _startSteamIfClosed);
@@ -263,9 +266,10 @@ internal sealed class SettingsForm : Form
             RowCount = 1,
         };
         field.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        field.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 32));
+        field.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, BrowseButtonWidth));
         var browse = new Button { Text = "...", Size = new Size(28, 23), Margin = Padding.Empty };
         browse.Click += (_, _) => BrowseSteamExecutable();
+        _steamPath.Dock = DockStyle.Fill;
         field.Controls.Add(_steamPath, 0, 0);
         field.Controls.Add(browse, 1, 0);
         return field;
@@ -311,7 +315,7 @@ internal sealed class SettingsForm : Form
         };
     }
 
-    private static TableLayoutPanel CreateFieldPanel()
+    private static TableLayoutPanel CreateFieldPanel(int labelWidth = FieldLabelWidth)
     {
         var panel = new TableLayoutPanel
         {
@@ -321,7 +325,7 @@ internal sealed class SettingsForm : Form
             ColumnCount = 2,
             RowCount = 0,
         };
-        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 158));
+        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, labelWidth));
         panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         return panel;
     }
