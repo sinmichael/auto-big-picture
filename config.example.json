@@ -1,0 +1,29 @@
+{
+  "device_rules": [
+    {
+      "name": "Controller rule 1",
+      "id": "VID_2DC8&PID_310B",
+      "enabled": true,
+      "launch_on_arrival": true,
+      "close_on_removal": true
+    },
+    {
+      "name": "Controller rule 2",
+      "id": "VID_2DC8&PID_310A",
+      "enabled": true,
+      "launch_on_arrival": true,
+      "close_on_removal": true
+    }
+  ],
+  "cooldown_seconds": 8,
+  "launch_delay_seconds": 0,
+  "close_on_controller_removed": true,
+  "close_delay_seconds": 2,
+  "launch_on_start_if_connected": false,
+  "start_steam_if_closed": true,
+  "only_when_steam_running": false,
+  "show_error_notifications": true,
+  "hotkey": "Ctrl+Alt+B",
+  "big_picture_monitor_id": "",
+  "steam_path": ""
+}

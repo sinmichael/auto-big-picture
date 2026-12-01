@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <Authors>Auto Big Picture contributors</Authors>
+    <Company>Auto Big Picture</Company>
+    <Product>Auto Big Picture</Product>
+    <AssemblyTitle>Auto Big Picture</AssemblyTitle>
+    <Description>Launches Steam Big Picture when a configured controller connects.</Description>
+    <Version>1.0.0</Version>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryType>git</RepositoryType>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+</Project>
