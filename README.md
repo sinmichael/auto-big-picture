@@ -82,7 +82,30 @@ The app creates `%AppData%\auto-big-picture\config.json` on first run. You can c
 | `big_picture_monitor_id` | `""` | Windows monitor device name to move the window to. |
 | `steam_path` | `""` | Optional explicit path to `steam.exe` or its folder. |
 
-Use the **Diagnostics** window to see device interface paths when a controller arrives; those strings contain the VID/PID fragment to put in a rule.
+### Finding and adding a hardware ID
+
+The app matches the `VID_xxxx&PID_xxxx` fragment of the Windows device interface path. Use only that fragment; do not paste the full path or the instance-specific suffix.
+
+1. Right-click the tray icon and open **Diagnostics...**.
+2. Connect or reconnect the controller. The diagnostics window shows the device interface path and any rule that matched it.
+3. Find the `VID_xxxx&PID_xxxx` fragment, for example `VID_2DC8&PID_310B`.
+4. Right-click the tray icon and open **Settings...**, then use the **Rules** tab and click **Add rule**.
+5. Paste the fragment into **Id**, give the rule a name, and set whether it should launch on arrival and close on removal.
+6. Click **OK** to save. The rule is written to `%AppData%\auto-big-picture\config.json`.
+
+If Diagnostics is unavailable, Device Manager can also show the IDs: open **Device Manager**, find the controller under **Human Interface Devices** or **Other devices**, open **Properties → Details → Hardware Ids**, and look for a value containing `VID_xxxx&PID_xxxx`. Diagnostics is preferred because it shows the exact path the app receives.
+
+You can also add a rule directly to `config.json` while the app is closed:
+
+```json
+{
+  "name": "My controller",
+  "id": "VID_1234&PID_5678",
+  "enabled": true,
+  "launch_on_arrival": true,
+  "close_on_removal": true
+}
+```
 
 ## Privacy
 
